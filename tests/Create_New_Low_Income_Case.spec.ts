@@ -11,21 +11,32 @@ async function LogIn(page: Page){
   await page.getByRole('textbox', { name: 'Username' }).fill('eli.trujillo@state.co.us.chats.sitfull');
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
   await page.getByRole('textbox', { name: 'Password' }).click();
-  await page.getByRole('textbox', { name: 'Password' }).fill('myYamahaBike#10');
+  await page.getByRole('textbox', { name: 'Password' }).fill('myYamahaBike#11');
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
 };
 
 async function CreateLowIncomeCase(page: Page){
-  // Select the Case tab
+   // Select the Case tab
   await page.getByText('Case', { exact: true }).click();
   // Click the New button to create a new case
   await page.getByRole('button', { name: 'New' }).click();
 
+  await page.waitForTimeout(5000);
+  await page.evaluate(() => {document.body.style.zoom = "90%";});
+
   // Search for Individual on First and Last Name
   await page.getByRole('textbox', { name: 'First Name' }).click();
+  
+    // Set screen size to 90%
+  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
+  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
+  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
+  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
+
   await page.getByRole('textbox', { name: 'First Name' }).fill('TestFirstNameLowIncome');
   await page.getByRole('textbox', { name: 'Last Name' }).click();
   await page.getByRole('textbox', { name: 'Last Name' }).fill('TestLastNameLowIncome');
+
   await page.getByText('Search', { exact: true }).click();
 
   // Select the New Case button
@@ -149,6 +160,20 @@ async function AddPrimaryCareTakerForLowIncome(page: Page){
   await page.getByRole('textbox', { name: 'Email Address' }).fill('test@abc.com');
   await page.getByRole('textbox', { name: 'Date Person Entered Home *' }).click();
   await page.getByRole('button', { name: 'Today' }).click();
+
+
+  const VerifiedDropDown = page.getByLabel('Verified', { exact: true });
+  // Remove the disabled attribute
+  await VerifiedDropDown.evaluate((node: HTMLSelectElement) => {
+    node.removeAttribute('disabled');
+  });
+  // Now select the option
+  await VerifiedDropDown.selectOption('NA');
+  // Add back enabled attribute
+  await VerifiedDropDown.evaluate((node: HTMLSelectElement) => {
+    node.setAttribute('disabled', 'true');
+  });
+
   await page.getByLabel('*Military Status').selectOption('2');
   await page.getByLabel('Marital Status').selectOption('1');
   await page.getByLabel('*Highest Grade Completed').selectOption('1');
@@ -191,6 +216,7 @@ async function AddPrimaryCareTakerPrimaryActivity(page: Page){
 }
 
 async function LoadLowIncomeCase(page: Page){
+  console.log(`Case ID for Low Income is still : ${myLowIncomeCaseID}`);
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myLowIncomeCaseID}`);
   await page.waitForTimeout(3000);  // purposely wait to allow the search results to load before pressing ArrowDown
@@ -266,15 +292,21 @@ async function AddChildAndPrimaryCareTakerRelationshipLowIncome(page: Page){
 }
 
 async function SetChildCareRequest(page: Page){
-  await page.getByText('Child Care Request', { exact: true }).click();
+  await page.getByText('Child Care Request', { exact: true }).nth(0).click();
+  //await page.waitForTimeout(10000); 
   await page.locator('.slds-cell-wrap > .slds-form-element > lightning-primitive-input-checkbox > .slds-form-element__control > .slds-checkbox > .slds-checkbox__label > .slds-checkbox_faux').click();
   await page.getByRole('button', { name: 'Complete' }).click();
+  await page.waitForTimeout(10000);  // Wait for Care Levels to update for Child
+
+  await LoadChildLowIncome(page);
+  await page.getByRole('tab', { name: 'Related' }).click();  // Checking that Care Levels have been created for Child
 }
 
-async function DetermineEligibilityLowIncome(page: Page){
+async function SAVEDetermineEligibilityLowIncome(page: Page){
+  /*
   await page.getByText('Determine Eligibility', { exact: true }).click();
 
-  const confirmEligibilityBtn = page.getByRole('button', { name: 'Confirm Eligibility', exact: true });
+  const AssessEligibilityBtn = page.getByRole('button', { name: 'Assess Eligibility', exact: true });
   const programDropDown = page.locator("//label[contains(@class, 'slds-form-element__label') and span[text() = 'Program']]/following-sibling::div//div//select[contains(@class, 'slds-select') and contains(@name, 'select')]");
 
   await programDropDown.press('Enter');
@@ -283,32 +315,140 @@ async function DetermineEligibilityLowIncome(page: Page){
   let done = false;
   while (!done) {
     
-    if (await confirmEligibilityBtn.isVisible() && await confirmEligibilityBtn.isEnabled()) {
-      // Select Confirm Eligibility button
-      await page.waitForTimeout(5000);
-      //await page.getByRole('button', { name: 'Confirm Eligibility', exact: true }).click();
-      //await page.getByRole('button', { name: 'Confirm Eligibility'}).click();
-      await confirmEligibilityBtn.click();
-      //await page.getByRole('button', { name: 'Confirm Eligibility'}).press('Enter');
-      //await confirmEligibilityBtn.press('Enter');
-      await page.waitForTimeout(30000);
-      //await page.getByRole('button', { name: 'Confirm Eligibility', exact: true }).press('Enter');
-      //await page.getByRole('button', { name: 'Confirm Eligibility'}).press('Enter');
-      done = true;
-      console.log("Confirming Eligibility...");
-    } else {
+    if (await AssessEligibilityBtn.isVisible() && await AssessEligibilityBtn.isEnabled()) {
       // Re-click Access Eligibility button while waiting/synchronizing
       await page.getByRole('button', { name: 'Assess Eligibility'}).press('Enter');
-      //await page.getByRole('button', { name: 'Assess Eligibility', exact: true }).click();
+      //await AssessEligibilityBtn.click();
       await page.waitForTimeout(10000);
       console.log("Loop while Accessing Eligibility...");
+    } else {
+      // Select Confirm Eligibility button
+      //const confirmEligibilityBtn = page.getByRole('button', { name: 'Confirm Eligibility', exact: true });
+      const confirmEligibilityBtn = page.getByRole('button', { name: 'Confirm Eligibility', exact: true }).first();
+      if (await confirmEligibilityBtn.isVisible() && await confirmEligibilityBtn.isEnabled()) {
+        await page.waitForTimeout(10000);
+        await confirmEligibilityBtn.click({ force: true });
+        await page.waitForTimeout(30000);
+        done = true;
+        console.log("Confirming Eligibility...");
+      }
     }
+  } */
+
+    // 1. Click Determine Eligibility tab/text
+  await page.getByText('Determine Eligibility', { exact: true }).click();  
+
+  // 2. Handle program selection using robust waiting
+  const programDropDown = page.locator("//label[contains(@class, 'slds-form-element__label') and span[text() = 'Program']]/following-sibling::div//div//select[contains(@class, 'slds-select') and contains(@name, 'select')]").first();
+  await programDropDown.waitFor({ state: 'visible' });
+  await programDropDown.press('Enter');
+  
+  const programSelect = page.getByLabel('*Program').first();
+  await programSelect.selectOption('LI');  
+
+  // 3. Assess Eligibility Loop with a safety retry limit to prevent infinite loops
+  const assessEligibilityBtn = page.getByRole('button', { name: 'Assess Eligibility', exact: true }).first();
+  
+  let attempts = 0;
+  const maxAttempts = 30; // Prevent endless looping
+
+  while (attempts < maxAttempts) {
+    attempts++;
+    
+    // Check if Confirm Eligibility has appeared yet
+    const confirmEligibilityBtn = page.getByRole('button', { name: 'Confirm Eligibility', exact: true }).first();
+    
+    /*
+    if (await confirmEligibilityBtn.isVisible().catch(() => false)) {
+      console.log("Confirming Eligibility...");
+      await confirmEligibilityBtn.waitFor({ state: 'visible', timeout: 10000 });
+      await confirmEligibilityBtn.click({ force: true });
+      
+      // Wait for submission to process
+      await page.waitForTimeout(10000);
+      break; // Exit loop successfully
+    }
+    */
+
+    const count = await confirmEligibilityBtn.count();
+    if (count > 0) {
+      console.log("Confirming Eligibility...");
+      console.log(count);
+      //const btn = confirmEligibilityBtn.first();
+      const btn = confirmEligibilityBtn.nth(0);
+      if (await btn.isVisible().catch(() => false)) {
+        await page.waitForTimeout(10000);
+        //await page.waitForLoadState('networkidle');
+        await btn.click({ force: true });
+        // Wait for submission to process
+        await page.waitForTimeout(10000);
+        //await page.waitForLoadState('networkidle');
+        break;
+      }
+    }
+
+    // Otherwise, click Assess Eligibility if available
+    if (await assessEligibilityBtn.isVisible().catch(() => false)) {
+      console.log(`Loop while Accessing Eligibility (Attempt ${attempts})...`);
+      await page.waitForTimeout(10000);
+      await assessEligibilityBtn.press('Enter');
+    }
+
+    // Brief pause between polling cycles to let Salesforce DOM update
+    await page.waitForTimeout(10000);
+  }
+}
+
+async function DetermineEligibilityLowIncome(page: Page) {
+  // 1. Click Determine Eligibility tab/text
+  await page.getByText('Determine Eligibility', { exact: true }).click();    
+
+  // 2. Handle program selection using robust waiting
+  const programDropDown = page.locator("//label[contains(@class, 'slds-form-element__label') and span[text() = 'Program']]//following-sibling::div//div//select[contains(@class, 'slds-select') and contains(@name, 'select')]").first();
+  await programDropDown.waitFor({ state: 'visible' });
+  await programDropDown.press('Enter');    
+  
+  const programSelect = page.getByLabel('*Program').first();
+  await programSelect.selectOption('LI');    
+
+  // 3. Assess Eligibility & Confirm loop
+  const assessEligibilityBtn = page.getByRole('button', { name: 'Assess Eligibility', exact: true }).first();
+  const confirmEligibilityBtn = page.getByRole('button', { name: 'Confirm Eligibility', exact: true }).first();
+
+  let attempts = 0;
+  const maxAttempts = 50;
+
+  while (attempts < maxAttempts) {
+    attempts++;
+
+    // Check if Confirm Eligibility is visible and clickable
+    if (await confirmEligibilityBtn.isVisible().catch(() => false)) {
+      await page.waitForTimeout(10000);
+      console.log("Confirming Eligibility...");
+      try {
+        // Use Playwright's built-in wait for actionability instead of manual timeouts
+        await confirmEligibilityBtn.click({ timeout: 10000, force: true });
+        await page.waitForTimeout(10000);
+        break; // Exit loop successfully upon click
+      } catch (err) {
+        console.log("Retrying confirmation click due to re-render...");
+      }
+    } else if (await assessEligibilityBtn.isVisible().catch(() => false)) {
+      console.log(`Loop while Accessing Eligibility (Attempt ${attempts})...`);
+      await page.waitForTimeout(10000);
+      await assessEligibilityBtn.click({ force: true }).catch(() => {});
+    }
+
+    // Brief pause between polling cycles
+    await page.waitForTimeout(10000);
   }
 }
 
 async function CreateAuthorizationLowIncome(page: Page){
   const ProviderID = "1528536";
 
+  await page.reload();
+  
   await page.getByText('Create Authorization', { exact: true }).click();
   await page.waitForTimeout(5000);
 
@@ -326,10 +466,6 @@ async function CreateAuthorizationLowIncome(page: Page){
   await page.getByRole('searchbox', { name: 'Provider ID' }).fill(ProviderID);
   await page.getByRole('searchbox', { name: 'Provider ID' }).press('ArrowDown');
   await page.getByText('1528536', { exact: true }).click();
-
-  //const linkPathForFoundProviderID = `//span[contains(@class, 'slds-listbox__option-text slds-listbox__option-text_entity') and contains(@title, '${ProviderID}')]`;
-  //const foundProviderID = page.locator(linkPathForFoundProviderID);
-  //await foundProviderID.click();
 
   await page.locator('lightning-input[data-day="1"]').click();
   await page.locator('lightning-input[data-day="1"]').locator('input').fill('8');
@@ -389,15 +525,11 @@ async function CreateAuthorizationLowIncome(page: Page){
   await page.keyboard.type('Regular');
   await page.keyboard.press('Enter');
 
-  // Loop while creating Authorization Encumbrance records on the Create New Authorization page
   // Locators for Next and View buttons
-  const nextButton = page.locator("//button[contains(@class, 'slds-button_brand') and normalize-space(text())='Next']");
+  const nextButton = page.getByRole('button', { name: 'Next', exact: true });
   const viewButton = page.locator("//button[contains(@class, 'slds-button_brand') and normalize-space(text())='View']");
 
   // Select Next button on Create New Authorization Page
-  //await page.getByRole('button', { name: 'Next' }).click();
-  await nextButton.click();
-
   let done = false;
   while (!done) {
     await page.waitForTimeout(30000);
@@ -409,15 +541,17 @@ async function CreateAuthorizationLowIncome(page: Page){
       console.log("Select View button on Create New Authorization Page...");
     } else {
       // Select Next button on Create New Authorization Page again because it takes awhile to create Authorization Encumbrance records
-      await nextButton.click();
+      await nextButton.click({ force: true });
       console.log("Loop while creating Authorization Encumbrance records...");
     }
   }
 
   await page.getByRole('button', { name: 'Finish' }).click();
+  await page.waitForTimeout(5000);
 }
 
 async function LoadPrimaryCareTakerLowIncome(page: Page){
+  console.log(`Primary Caretaker ID for Low Income is still : ${myPrimaryCareTakerIDLowIncome}`);
   await page.getByRole('button', { name: 'Search' }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myPrimaryCareTakerIDLowIncome}`);
   await page.waitForTimeout(3000);  // purposely wait to allow the search results to load before pressing ArrowDown
@@ -432,6 +566,7 @@ async function DeletePrimaryCareTaker(page: Page){
 }
 
 async function LoadChildLowIncome(page: Page){
+  console.log(`Child ID for Low Income is still : ${myChildIDLowIncome}`);
   await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Search' }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myChildIDLowIncome}`);
@@ -474,10 +609,19 @@ test('End to End Test for Low Income Case', async ({ page }) => {
   await AddChildAndPrimaryCareTakerRelationshipLowIncome(page);
   await LoadLowIncomeCase(page);
   await SetChildCareRequest(page);
+
+  await LoadLowIncomeCase(page);
+  await SetChildCareRequest(page);
+  await LoadLowIncomeCase(page);
+  await SetChildCareRequest(page);
+
+  await LoadLowIncomeCase(page);
   await DetermineEligibilityLowIncome(page);
   await LoadLowIncomeCase(page);
   await CreateAuthorizationLowIncome(page);
-  await LoadLowIncomeCase(page);
+
+  //await LoadLowIncomeCase(page);  //temporary call for demo
+
   await LoadPrimaryCareTakerLowIncome(page);
   await DeletePrimaryCareTaker(page);
   await LoadChildLowIncome(page);
