@@ -59,7 +59,7 @@ use: {
 
   launchOptions: {
     args: ["--start-maximized"],
-    //slowMo: 2000,
+    //slowMo: 200,
   },
 
   // Sets default timeout for all locator actions (click, fill, etc.)

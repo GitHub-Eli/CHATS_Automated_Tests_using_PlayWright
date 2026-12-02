@@ -609,19 +609,14 @@ test('End to End Test for Low Income Case', async ({ page }) => {
   await AddChildAndPrimaryCareTakerRelationshipLowIncome(page);
   await LoadLowIncomeCase(page);
   await SetChildCareRequest(page);
-
-  await LoadLowIncomeCase(page);
-  await SetChildCareRequest(page);
-  await LoadLowIncomeCase(page);
-  await SetChildCareRequest(page);
-
+  await LoadLowIncomeCase(page);      // Calling LoadLowIncomeCase again to ensure the child care request is set properly
+  await SetChildCareRequest(page);    // Calling SetChildCareRequest again to ensure the child care request is set properly
+  await LoadLowIncomeCase(page);      // Calling LoadLowIncomeCase again to ensure the child care request is set properly
+  await SetChildCareRequest(page);    // Calling SetChildCareRequest again to ensure the child care request is set properly
   await LoadLowIncomeCase(page);
   await DetermineEligibilityLowIncome(page);
   await LoadLowIncomeCase(page);
   await CreateAuthorizationLowIncome(page);
-
-  //await LoadLowIncomeCase(page);  //temporary call for demo
-
   await LoadPrimaryCareTakerLowIncome(page);
   await DeletePrimaryCareTaker(page);
   await LoadChildLowIncome(page);
