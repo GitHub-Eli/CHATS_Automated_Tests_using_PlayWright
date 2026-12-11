@@ -22,17 +22,12 @@ async function CreateLowIncomeCase(page: Page){
   await page.getByRole('button', { name: 'New' }).click();
 
   await page.waitForTimeout(5000);
+
+  // Set screen size to 90%
   await page.evaluate(() => {document.body.style.zoom = "90%";});
 
   // Search for Individual on First and Last Name
   await page.getByRole('textbox', { name: 'First Name' }).click();
-  
-    // Set screen size to 90%
-  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
-  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
-  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
-  await page.getByRole('textbox', { name: 'First Name' }).press('ControlOrMeta+A');
-
   await page.getByRole('textbox', { name: 'First Name' }).fill('TestFirstNameLowIncome');
   await page.getByRole('textbox', { name: 'Last Name' }).click();
   await page.getByRole('textbox', { name: 'Last Name' }).fill('TestLastNameLowIncome');
@@ -621,6 +616,7 @@ test('End to End Test for Low Income Case', async ({ page }) => {
   await DeletePrimaryCareTaker(page);
   await LoadChildLowIncome(page);
   await DeleteChild(page);
+  await LoadLowIncomeCase(page);
   await DeleteCase(page);
   await LogOut(page);
   console.log(`Celebrate Good Times Come On!`);
