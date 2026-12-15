@@ -212,6 +212,7 @@ async function AddPrimaryCareTakerPrimaryActivity(page: Page){
 
 async function LoadLowIncomeCase(page: Page){
   console.log(`Case ID for Low Income is still : ${myLowIncomeCaseID}`);
+  await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myLowIncomeCaseID}`);
   await page.waitForTimeout(3000);  // purposely wait to allow the search results to load before pressing ArrowDown
@@ -547,6 +548,7 @@ async function CreateAuthorizationLowIncome(page: Page){
 
 async function LoadPrimaryCareTakerLowIncome(page: Page){
   console.log(`Primary Caretaker ID for Low Income is still : ${myPrimaryCareTakerIDLowIncome}`);
+  await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Search' }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myPrimaryCareTakerIDLowIncome}`);
   await page.waitForTimeout(3000);  // purposely wait to allow the search results to load before pressing ArrowDown

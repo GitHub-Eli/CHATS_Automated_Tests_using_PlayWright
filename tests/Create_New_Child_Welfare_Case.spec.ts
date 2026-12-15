@@ -212,6 +212,7 @@ async function AddPrimaryCareTakerPrimaryActivity(page: Page){
 
 async function LoadChildWelfareCase(page: Page){
   console.log(`Case ID for Child Welfare is still : ${myChildWelfareCaseID}`);
+  await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myChildWelfareCaseID}`);
   await page.waitForTimeout(3000);  // purposely wait to allow the search results to load before pressing ArrowDown
@@ -450,6 +451,7 @@ async function CreateAuthorizationChildWelfare(page: Page){
 
 async function LoadPrimaryCareTakerChildWelfare(page: Page){
   console.log(`Primary Caretaker ID for Child Welfare is still : ${myPrimaryCareTakerIDChildWelfare}`);
+  await page.waitForTimeout(3000);
   await page.getByRole('button', { name: 'Search' }).click();
   await page.getByRole('searchbox', { name: 'Search...' }).fill(`${myPrimaryCareTakerIDChildWelfare}`);
   await page.waitForTimeout(3000);  // purposely wait to allow the search results to load before pressing ArrowDown
