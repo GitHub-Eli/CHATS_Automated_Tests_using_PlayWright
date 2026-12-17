@@ -19,10 +19,13 @@ let myChildIDChildWelfare = ''; // Initialize myChildID as an empty string
 async function LogIn(page: Page){
   // Log into CHATS site with credentials
   await page.goto('https://cccap--sitfull.sandbox.my.salesforce.com/');
+  //await page.goto('https://cccap--uat.sandbox.my.salesforce.com/');
   await page.getByRole('textbox', { name: 'Username' }).dblclick();
   await page.getByRole('textbox', { name: 'Username' }).fill('linda.oleson@state.co.us.chats.sitfull');
+  //await page.getByRole('textbox', { name: 'Username' }).fill('linda.oleson@state.co.us.chats.uat');
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
   await page.getByRole('textbox', { name: 'Password' }).click();
+  //await page.getByRole('textbox', { name: 'Password' }).fill('TestTime343#');
   await page.getByRole('textbox', { name: 'Password' }).fill('Green127%');
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
 };
@@ -138,9 +141,9 @@ async function CreateChildWelfareCase(page: Page){
   // Select the Complete button
   await page.getByRole('button', { name: 'Complete' }).click();
 
-  // Assign Case ID text to public variable
+  // Assign Case ID text to public variable - seems wonky - may need to change back to nth(1)...keep an eye on this
   await page.waitForTimeout(3000);
-  myChildWelfareCaseID = await page.locator('text=Case ID').locator('xpath=..//following-sibling::*//lightning-formatted-text').nth(1).textContent() ?? '';
+  myChildWelfareCaseID = await page.locator('text=Case ID').locator('xpath=..//following-sibling::*//lightning-formatted-text').nth(26).textContent() ?? '';
 
   // Optional: Add a check to ensure it was captured
   if (myChildWelfareCaseID) {
@@ -223,17 +226,16 @@ async function AddPrimaryCareTakerPrimaryActivity(page: Page){
 }
 */
 
-//Working here//
 async function AddChildWelfareInformation(page: Page){
   await page.getByRole('tab', { name: 'Related' }).click();
   await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
+  await page.keyboard.press('PageDown');
   await page.getByLabel('CW Details').getByRole('button', { name: 'New' }).click();
-  await page.getByRole('combobox', { name: '*Client ID' }).click();
-  await page.getByRole('combobox', { name: '*Client ID' }).click();
-  await page.getByRole('combobox', { name: '*Client ID' }).fill(`${myPrimaryCareTakerIDChildWelfare}`);
-  await page.getByRole('combobox', { name: '*Client ID' }).press('ArrowRight');
-  await page.getByRole('combobox', { name: '*Is this case TANF eligible?': 'Yes' }).click();
-  await page.getByRole('combobox', { name: '*Program Area': 'Other' }).click();
+   await page.getByRole('combobox', { name: 'Is this case TANF eligible?'}).click();
+  await page.getByLabel('New CW Details').getByText('Yes').click();
+  await page.getByRole('combobox', { name: 'Program Area'}).click();
+  await page.getByLabel('New CW Details').getByText('Other').click();
   await page.getByRole('textbox', { name: 'Effective Begin Date' }).click();
   await page.getByRole('button', { name: 'Today' }).click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
