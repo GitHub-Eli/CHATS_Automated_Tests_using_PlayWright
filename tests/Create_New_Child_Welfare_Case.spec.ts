@@ -4,7 +4,7 @@ let myChildWelfareCaseID = ''; // Initialize myCaseID as an empty string
 let myPrimaryCareTakerIDChildWelfare = ''; // Initialize myPrimaryCareTakerID as an empty string
 let myChildIDChildWelfare = ''; // Initialize myChildID as an empty string
 
-async function LogIn(page: Page){
+/*async function LogIn(page: Page){
   // Log into CHATS site with credentials
   await page.goto('https://cccap--sitfull.sandbox.my.salesforce.com/');
   await page.getByRole('textbox', { name: 'Username' }).dblclick();
@@ -12,6 +12,18 @@ async function LogIn(page: Page){
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
   await page.getByRole('textbox', { name: 'Password' }).click();
   await page.getByRole('textbox', { name: 'Password' }).fill('myYamahaBike#11');
+  await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
+};
+*/
+
+async function LogIn(page: Page){
+  // Log into CHATS site with credentials
+  await page.goto('https://cccap--sitfull.sandbox.my.salesforce.com/');
+  await page.getByRole('textbox', { name: 'Username' }).dblclick();
+  await page.getByRole('textbox', { name: 'Username' }).fill('linda.oleson@state.co.us.chats.sitfull');
+  await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('Green127%');
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
 };
 
@@ -103,7 +115,7 @@ async function CreateChildWelfareCase(page: Page){
   await page.getByRole('button', { name: 'Today' }).click();
 
   // Update Residence Address
-  await page.getByLabel('Address Line 1').nth(0).fill('1234 Main Street');
+  await page.getByLabel('Address Line 1').nth(0).fill('9874 North Avenue');
   await page.getByLabel('City').nth(1).fill('Golden');
   await page.getByLabel('Zip').nth(1).fill('80401');
 
@@ -149,10 +161,10 @@ async function AddPrimaryCareTakerForChildWelfare(page: Page){
   await page.getByLabel('*Identity Verified').selectOption('V');
   await page.getByLabel('*Identity How Verified').selectOption('CN');
   await page.getByRole('button', { name: 'Date Picker' }).click();
-  await page.getByRole('textbox', { name: 'DOB *' }).fill('08/05/2001');
+  await page.getByRole('textbox', { name: 'DOB *' }).fill('06/15/1999');
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('textbox', { name: 'Email Address' }).click();
-  await page.getByRole('textbox', { name: 'Email Address' }).fill('test@abc.com');
+  await page.getByRole('textbox', { name: 'Email Address' }).fill('testcw@abc.com');
   await page.getByRole('textbox', { name: 'Date Person Entered Home *' }).click();
   await page.getByRole('button', { name: 'Today' }).click();
 
@@ -186,7 +198,7 @@ async function AddPrimaryCareTakerForChildWelfare(page: Page){
       console.error("Failed to capture Primary CareTaker ID for Child Welfare case.");
   }
 }
-
+/*
 async function AddPrimaryCareTakerPrimaryActivity(page: Page){
   await page.getByRole('tab', { name: 'Related' }).click();
   await page.keyboard.press('PageDown');  //might need to add another PageDown depending on the screen size and resolution
@@ -207,6 +219,23 @@ async function AddPrimaryCareTakerPrimaryActivity(page: Page){
   await page.getByRole('button', { name: 'Today' }).click();
   await page.getByRole('combobox', { name: 'Verified' }).click();
   await page.getByLabel('Verified').getByText('Written Verification').nth(1).click();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+}
+*/
+
+//Working here//
+async function AddChildWelfareInformation(page: Page){
+  await page.getByRole('tab', { name: 'Related' }).click();
+  await page.keyboard.press('PageDown');
+  await page.getByLabel('CW Details').getByRole('button', { name: 'New' }).click();
+  await page.getByRole('combobox', { name: '*Client ID' }).click();
+  await page.getByRole('combobox', { name: '*Client ID' }).click();
+  await page.getByRole('combobox', { name: '*Client ID' }).fill(`${myPrimaryCareTakerIDChildWelfare}`);
+  await page.getByRole('combobox', { name: '*Client ID' }).press('ArrowRight');
+  await page.getByRole('combobox', { name: '*Is this case TANF eligible?': 'Yes' }).click();
+  await page.getByRole('combobox', { name: '*Program Area': 'Other' }).click();
+  await page.getByRole('textbox', { name: 'Effective Begin Date' }).click();
+  await page.getByRole('button', { name: 'Today' }).click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
 }
 
@@ -502,7 +531,8 @@ test('End to End Test for Child Welfare Case', async ({ page }) => {
   await LogIn(page);
   await CreateChildWelfareCase(page);
   await AddPrimaryCareTakerForChildWelfare(page);
-  await AddPrimaryCareTakerPrimaryActivity(page);
+  //await AddPrimaryCareTakerPrimaryActivity(page);
+  await AddChildWelfareInformation(page);
   await LoadChildWelfareCase(page);
   await AddChildForChildWelfare(page);
   await LoadChildWelfareCase(page);
