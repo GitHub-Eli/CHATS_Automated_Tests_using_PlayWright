@@ -4,7 +4,7 @@ let myLowIncomeCaseID = ''; // Initialize myCaseID as an empty string
 let myPrimaryCareTakerIDLowIncome = ''; // Initialize myPrimaryCareTakerID as an empty string
 let myChildIDLowIncome = ''; // Initialize myChildID as an empty string
 
-async function LogIn(page: Page){
+/*async function LogIn(page: Page){
   // Log into CHATS site with credentials
   await page.goto('https://cccap--sitfull.sandbox.my.salesforce.com/');
   await page.getByRole('textbox', { name: 'Username' }).dblclick();
@@ -12,6 +12,18 @@ async function LogIn(page: Page){
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
   await page.getByRole('textbox', { name: 'Password' }).click();
   await page.getByRole('textbox', { name: 'Password' }).fill('myYamahaBike#11');
+  await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
+};
+*/
+
+async function LogIn(page: Page){
+  // Log into CHATS site with credentials
+  await page.goto('https://cccap--sitfull.sandbox.my.salesforce.com/');
+  await page.getByRole('textbox', { name: 'Username' }).dblclick();
+  await page.getByRole('textbox', { name: 'Username' }).fill('linda.oleson@state.co.us.chats.sitfull');
+  await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('Green127%');
   await page.getByRole('button', { name: 'Log In to Sandbox' }).click();
 };
 
